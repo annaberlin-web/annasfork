@@ -52,3 +52,66 @@ body {
   background: var(--color-accent);
   border-radius: 2px;
 }
+
+/* ── Wolken-Parallax ── */
+
+.cloud-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    #b9dcf7 0%,
+    #d6ebfb 40%,
+    #eef6fd 70%,
+    #fdf4ee 100%
+  );
+}
+
+.cloud-sun {
+  position: absolute;
+  top: -18vmax;
+  right: -12vmax;
+  width: 55vmax;
+  height: 55vmax;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 226, 190, 0.75) 0%,
+    rgba(255, 214, 180, 0.3) 35%,
+    rgba(255, 214, 180, 0) 70%
+  );
+}
+
+.cloud-layer {
+  position: absolute;
+  inset: -8% 0;
+  will-change: transform;
+}
+
+.cloud {
+  position: absolute;
+  left: 0;
+  animation-name: cloud-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes cloud-drift {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud {
+    animation: none;
+    transform: translateX(var(--cloud-rest, 30vw));
+  }
+}
